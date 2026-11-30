@@ -4,17 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Koray Basatlı</title>
+  <meta name="description" content="Koray Basatlı — Kişisel alan, notlar ve KorayApp ekosistemi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0d0c;
-      --card: #121514;
-      --border: #1f2522;
-      --text: #e6ebe8;
-      --muted: #8a9690;
+      --bg: #090b0a;
+      --surface: #111513;
+      --surface-2: #161b18;
+      --border: #202824;
+      --border-hover: #2e3b35;
+      --text: #edf2ef;
+      --muted: #8b9891;
       --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --accent-glow: rgba(34, 197, 94, 0.25);
     }
 
     * {
@@ -26,133 +31,7 @@
     body {
       min-height: 100vh;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.08), transparent 55%);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 44px 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      text-align: left;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.22);
-      padding: 6px 13px;
-      border-radius: 999px;
-      margin-bottom: 28px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    h1 {
-      font-size: 1.9rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin-bottom: 22px;
-    }
-
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .links {
-      display: flex;
-      gap: 16px;
-    }
-
-    .links a {
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .links a:hover {
-      color: var(--accent);
-    }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 34px 24px;
-      }
-      h1 {
-        font-size: 1.6rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <div class="status">
-      <span class="dot"></span>
-      koraybasatli.com · yayında
-    </div>
-
-    <h1>Koray Basatlı</h1>
-
-    <p>
-      Buralarda henüz yeniyiz. Şimdilik sadece ışıkları açtık; notları, projeleri ve ufak tefek denemeleri yakında buraya toplarız.
-    </p>
-
-    <div class="divider"></div>
-
-    <div class="footer">
-      <span>© 2026</span>
-      <div class="links">
-        <a href="mailto:koraybasatli1917@gmail.com">e-posta</a>
-        <a href="https://github.com/koraybasatli" target="_blank" rel="noopener">github</a>
-      </div>
-    </div>
-  </main>
-</body>
-</html>
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 197, 94, 0.11), transparent),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.0
