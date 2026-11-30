@@ -3,22 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Koray Basatlı — Filo Operasyonel Verimlilik & Otomasyon</title>
-  <meta name="description" content="Koray Basatlı — Filo Operasyonel Verimlilik Uzmanı, Veri Otomasyonu, Power Query & Full-Stack Uygulama Geliştirici." />
+  <title>Koray Basatlı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0e0d;
-      --surface: #141816;
-      --surface-hover: #1b211e;
-      --border: #252d29;
-      --text: #e8edea;
-      --muted: #93a199;
+      --bg: #0b0d0c;
+      --card: #121514;
+      --border: #1f2522;
+      --text: #e6ebe8;
+      --muted: #8a9690;
       --accent: #22c55e;
-      --accent-dim: rgba(34, 197, 94, 0.12);
-      --red: #ef4444;
     }
 
     * {
@@ -28,474 +24,135 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
       background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.08), transparent 55%);
       color: var(--text);
-      line-height: 1.65;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: left;
     }
 
-    /* Header / Nav */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(12, 14, 13, 0.85);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
+    .status {
+      display: inline-flex;
       align-items: center;
-      height: 68px;
-    }
-
-    .logo {
+      gap: 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 28px;
     }
 
-    .logo-dot {
-      width: 9px;
-      height: 9px;
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2.2s infinite;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 84px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      margin-bottom: 24px;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
+      font-size: 1.9rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #08120c;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: #38443e;
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 32px;
-    }
-
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      transition: border-color 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card:hover {
-      border-color: #3a4740;
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      letter-spacing: -0.03em;
       margin-bottom: 14px;
     }
 
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #1d2420;
+    p {
       color: var(--muted);
-      border: 1px solid var(--border);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
     }
 
-    .tag-live {
-      color: var(--accent);
-      border-color: rgba(34, 197, 94, 0.3);
-      background: var(--accent-dim);
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 22px;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .tech-list {
+    .footer {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .tech-list span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: #b4c2ba;
-      background: #101312;
-      padding: 4px 9px;
-      border-radius: 5px;
-      border: 1px solid #202723;
-    }
-
-    /* Metrics Strip */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-top: 40px;
-    }
-
-    .metric-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .metric-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .metric-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 48px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
       gap: 16px;
     }
 
-    .contact-links {
-      display: flex;
-      gap: 20px;
-    }
-
-    .contact-links a {
+    .links a {
       color: var(--text);
       text-decoration: none;
-      font-weight: 500;
+      transition: color 0.2s;
     }
 
-    .contact-links a:hover {
+    .links a:hover {
       color: var(--accent);
     }
 
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
+    @media (max-width: 480px) {
+      .card {
+        padding: 34px 24px;
       }
-      .hero {
-        padding: 56px 0 44px;
+      h1 {
+        font-size: 1.6rem;
       }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">
-        <span class="logo-dot"></span>
-        koraybasatli.com
-      </a>
-      <nav class="nav-links">
-        <a href="#uzmanlik">Uzmanlık</a>
-        <a href="#projeler">Projeler & Ekosistem</a>
-        <a href="#iletisim">İletişim</a>
-      </nav>
+  <main class="card">
+    <div class="status">
+      <span class="dot"></span>
+      koraybasatli.com · yayında
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="badge">● İstanbul / Filo Operasyon & Veri Otomasyonu</div>
-      <h1>Koray Basatlı</h1>
-      <p>
-        Filo Operasyonel Verimlilik Uzmanı. Büyük ölçekli lojistik operasyonlarında telematik veri mutabakatı,
-        Power Query & Excel otomasyonları, ERP süreç mimarisi ve modern web tabanlı iş araçları geliştiriyorum.
-      </p>
-      <div class="hero-actions">
-        <a href="#projeler" class="btn btn-primary">Projeleri İncele</a>
-        <a href="mailto:koraybasatli1917@gmail.com" class="btn btn-secondary">E-posta Gönder</a>
+    <h1>Koray Basatlı</h1>
+
+    <p>
+      Buralarda henüz yeniyiz. Şimdilik sadece ışıkları açtık; notları, projeleri ve ufak tefek denemeleri yakında buraya toplarız.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+      <span>© 2026</span>
+      <div class="links">
+        <a href="mailto:koraybasatli1917@gmail.com">e-posta</a>
+        <a href="https://github.com/koraybasatli" target="_blank" rel="noopener">github</a>
       </div>
-
-      <div class="metrics">
-        <div class="metric-box">
-          <div class="metric-val">1.125+</div>
-          <div class="metric-desc">Çekici & Römork Telematik Veri Mutabakatı</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">ERP & NCTS</div>
-          <div class="metric-desc">İhracat / İthalat İş Akışı ve Süreç Tasarımı</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">Full-Stack</div>
-          <div class="metric-desc">React, TypeScript, Power Query & Gemini AI</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="uzmanlik">
-      <div class="section-label">// Yetkinlik Alanları</div>
-      <h2>Operasyonel Verimlilik & Mühendislik</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">01 / Lojistik & Filo</span>
-            </div>
-            <h3>Filo Verimliliği ve Telematik Analizi</h3>
-            <p>
-              Avrupa, Fas ve Tunus hatlarındaki römork hareketlerinin takibi, kilometre/yakıt optimizasyonu ve
-              ERP ile telematik sistemleri (Softeal / Soft ERP) arasında aylık otomatik mutabakat kurguları.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span>Telematik</span>
-            <span>Rota & Yakıt</span>
-            <span>NCTS</span>
-            <span>Visio BPMN</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">02 / Veri Otomasyonu</span>
-            </div>
-            <h3>Modüler Power Query & Raporlama</h3>
-            <p>
-              Manuel hazırlaması haftalar süren karmaşık operasyon raporlarını saniyeler içinde yenilenen modüler
-              Power Query M boru hatlarına ve merkezi web tabanlı rapor hub'larına dönüştürme.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span>Power Query M</span>
-            <span>Excel LET / XLOOKUP</span>
-            <span>SharePoint Hub</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">03 / Yazılım & AI</span>
-            </div>
-            <h3>Özel Web & Mobil İş Araçları</h3>
-            <p>
-              Saha operasyonları için OCR tabanlı plaka/belge okuma arayüzleri, kişisel finans ve araç bakım kokpitleri
-              ve mobil cihazlar arası otomasyon iş akışları.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span>TypeScript</span>
-            <span>React & Vite</span>
-            <span>Supabase</span>
-            <span>Gemini API</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projeler">
-      <div class="section-label">// Subdomain & Ürün Vitrini</div>
-      <h2>Geliştirilen Uygulamalar</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag tag-live">Geliştirme Aşamasında</span>
-              <span class="tag">app.koraybasatli.com</span>
-            </div>
-            <h3>KorayApp — Kişisel Operasyon Kokpiti</h3>
-            <p>
-              Banka ekstresi analizi, yapay zeka destekli satır bazlı fiş OCR ayrıştırma, araç yakıt/bakım maliyeti
-              simülasyonu ve vardiya/mesai takibini tek merkezde birleştiren PWA uygulaması.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span>React 19</span>
-            <span>Express</span>
-            <span>Supabase</span>
-            <span>Gemini AI</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag">Kurumsal Ödüllü Proje</span>
-              <span class="tag">ERP Dönüşümü</span>
-            </div>
-            <h3>Siber ERP İş Akışı & Mobil İş Emri</h3>
-            <p>
-              İhracat ve ithalat operasyonlarında durum statü mimarisi ve saha mobil iş emri tasarımı ile
-              kurumsal öneri sisteminde Bronz Ödül ve Hakem Komitesi finalistliği.
-            </p>
-          </div>
-          <div class="tech-list">
-            <span>Süreç Mimarisi</span>
-            <span>Mobil İş Emri</span>
-            <span>ERP Entegrasyonu</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
-
-  <footer id="iletisim">
-    <div class="container footer-inner">
-      <div>© 2026 Koray Basatlı — Bilgisayar Programcılığı & Yönetim Bilişim Sistemleri</div>
-      <div class="contact-links">
-        <a href="mailto:koraybasatli1917@gmail.com">koraybasatli1917@gmail.com</a>
-        <a href="https://github.com/koraybasatli" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
 </body>
 </html>
